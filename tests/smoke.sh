@@ -106,6 +106,11 @@ assert_contains skill/agents/variant-builder.md "## Inputs" "inputs section"
 assert_contains skill/agents/variant-builder.md "## Output" "output section"
 assert_contains skill/agents/variant-builder.md "1500" "token cap"
 
+echo "=== Judge agent ==="
+assert_file skill/agents/judge.md
+assert_contains skill/agents/judge.md "## Task" "task section"
+assert_contains skill/agents/judge.md "judge-instructions.md" "reference to judge-instructions"
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
