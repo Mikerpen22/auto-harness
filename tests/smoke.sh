@@ -69,6 +69,12 @@ for knob in "Evaluator strictness" "Context compaction" "Tool surface" "Memory i
   assert_contains skill/references/variant-mutations.md "$knob" "knob: $knob"
 done
 
+echo "=== Rubric ==="
+assert_file skill/references/rubric.md
+for dim in "Capability fit" "Robustness" "Cost profile" "Recovery" "Eval strictness"; do
+  assert_contains skill/references/rubric.md "$dim" "rubric dim: $dim"
+done
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
