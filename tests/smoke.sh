@@ -39,6 +39,14 @@ assert_file skill/references/pattern-routing.md
 assert_contains skill/references/pattern-routing.md "## Decision signals" "routing signals"
 assert_contains skill/references/pattern-routing.md "## Blending" "blending rules"
 
+echo "=== Probes: three-agent & single-with-critic ==="
+for probe in three-agent single-with-critic; do
+  assert_file "skill/references/probes/$probe.md"
+  assert_contains "skill/references/probes/$probe.md" "## Probe 1" "probe 1 header"
+  assert_contains "skill/references/probes/$probe.md" "## Probe 2" "probe 2 header"
+  assert_contains "skill/references/probes/$probe.md" "## Probe 3" "probe 3 header"
+done
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
