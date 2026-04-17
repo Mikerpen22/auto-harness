@@ -63,6 +63,12 @@ for probe in ralph-style-loop superpowers-workflow; do
   assert_contains "skill/references/probes/$probe.md" "## Probe 3" "probe 3 header"
 done
 
+echo "=== Variant mutations ==="
+assert_file skill/references/variant-mutations.md
+for knob in "Evaluator strictness" "Context compaction" "Tool surface" "Memory injection" "Error recovery" "Sub-step granularity"; do
+  assert_contains skill/references/variant-mutations.md "$knob" "knob: $knob"
+done
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
