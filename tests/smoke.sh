@@ -27,6 +27,13 @@ assert_file LICENSE
 assert_file skill/SKILL.md
 assert_contains LICENSE "MIT License" "MIT License header"
 
+echo "=== Pattern catalog ==="
+assert_file skill/references/patterns.md
+for p in three-agent research-triad single-with-critic pipeline ralph-style-loop superpowers-workflow; do
+  assert_contains skill/references/patterns.md "## $p" "pattern $p entry"
+done
+assert_contains skill/references/patterns.md "## Free-form" "free-form escape hatch"
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
