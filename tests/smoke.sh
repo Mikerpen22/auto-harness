@@ -131,6 +131,14 @@ assert_contains skill/SKILL.md "## Phase 7: Emit bundle" "Phase 7 header"
 assert_contains skill/SKILL.md "## Safety & Cancellation" "safety section"
 assert_contains skill/SKILL.md "generated-skill" "output directory mention"
 
+echo "=== Install + README ==="
+assert_file install.sh
+assert_file README.md
+assert_contains install.sh "ln -s" "symlink command"
+assert_contains README.md "# AutoHarness" "README title"
+assert_contains README.md "## Install" "install section"
+assert_contains README.md "## 60-second demo" "demo section"
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
