@@ -111,6 +111,14 @@ assert_file skill/agents/judge.md
 assert_contains skill/agents/judge.md "## Task" "task section"
 assert_contains skill/agents/judge.md "judge-instructions.md" "reference to judge-instructions"
 
+echo "=== Meta-skill SKILL.md: phases 1-2 ==="
+assert_file skill/SKILL.md
+assert_contains skill/SKILL.md "^---$" "YAML frontmatter"
+assert_contains skill/SKILL.md "^name: auto-harness" "frontmatter name"
+assert_contains skill/SKILL.md "## Phase 1: Intake" "Phase 1 header"
+assert_contains skill/SKILL.md "## Phase 1.5: Environment recon" "Phase 1.5 header"
+assert_contains skill/SKILL.md "## Phase 2: Route" "Phase 2 header"
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
