@@ -75,6 +75,13 @@ for dim in "Capability fit" "Robustness" "Cost profile" "Recovery" "Eval strictn
   assert_contains skill/references/rubric.md "$dim" "rubric dim: $dim"
 done
 
+echo "=== Environment detection ==="
+assert_file skill/references/environment-detection.md
+assert_contains skill/references/environment-detection.md "## Inspection sources" "inspection sources"
+assert_contains skill/references/environment-detection.md "## Recognition table" "recognition table"
+assert_contains skill/references/environment-detection.md "ralph-loop" "ralph-loop entry"
+assert_contains skill/references/environment-detection.md "superpowers" "superpowers entry"
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
