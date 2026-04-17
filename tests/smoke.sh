@@ -100,6 +100,12 @@ assert_file skill/references/judge-instructions.md
 assert_contains skill/references/judge-instructions.md "## Scoring workflow" "scoring workflow"
 assert_contains skill/references/judge-instructions.md "## Output format" "output format"
 
+echo "=== Variant-builder agent ==="
+assert_file skill/agents/variant-builder.md
+assert_contains skill/agents/variant-builder.md "## Inputs" "inputs section"
+assert_contains skill/agents/variant-builder.md "## Output" "output section"
+assert_contains skill/agents/variant-builder.md "1500" "token cap"
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
