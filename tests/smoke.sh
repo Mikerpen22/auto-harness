@@ -34,6 +34,11 @@ for p in three-agent research-triad single-with-critic pipeline ralph-style-loop
 done
 assert_contains skill/references/patterns.md "## Free-form" "free-form escape hatch"
 
+echo "=== Pattern routing ==="
+assert_file skill/references/pattern-routing.md
+assert_contains skill/references/pattern-routing.md "## Decision signals" "routing signals"
+assert_contains skill/references/pattern-routing.md "## Blending" "blending rules"
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
