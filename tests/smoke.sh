@@ -82,6 +82,12 @@ assert_contains skill/references/environment-detection.md "## Recognition table"
 assert_contains skill/references/environment-detection.md "ralph-loop" "ralph-loop entry"
 assert_contains skill/references/environment-detection.md "superpowers" "superpowers entry"
 
+echo "=== Composition strategies ==="
+assert_file skill/references/composition-strategies.md
+for strat in "standalone" "compose" "extend" "replace"; do
+  assert_contains skill/references/composition-strategies.md "## $strat" "strategy: $strat"
+done
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
