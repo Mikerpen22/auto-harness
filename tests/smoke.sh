@@ -139,6 +139,19 @@ assert_contains README.md "# AutoHarness" "README title"
 assert_contains README.md "## Install" "install section"
 assert_contains README.md "## 60-second demo" "demo section"
 
+echo "=== Example: three-agent-coding ==="
+assert_file examples/README.md
+assert_file examples/three-agent-coding/SKILL.md
+assert_file examples/three-agent-coding/agents/planner.md
+assert_file examples/three-agent-coding/agents/generator.md
+assert_file examples/three-agent-coding/agents/evaluator.md
+assert_file examples/three-agent-coding/references/harness-rationale.md
+assert_file examples/three-agent-coding/references/harness-diagram.md
+assert_file examples/three-agent-coding/references/scorecard.md
+assert_file examples/three-agent-coding/references/experiment-log.md
+assert_file examples/three-agent-coding/references/evaluation-protocol.md
+assert_contains examples/three-agent-coding/references/scorecard.md "estimated, not measured" "scorecard disclaimer"
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
