@@ -171,6 +171,11 @@ assert_file examples/superpowers-workflow-feature/references/compatibility-notes
 assert_contains examples/ralph-style-autonomous/references/compatibility-notes.md "ralph-loop" "ralph-loop dependency"
 assert_contains examples/superpowers-workflow-feature/references/compatibility-notes.md "superpowers" "superpowers dependency"
 
+echo "=== Environment detection test ==="
+assert_file tests/detect-env.sh
+assert_file tests/fixtures/mock-home/.claude/plugins/ralph-loop/.placeholder
+assert_file tests/fixtures/mock-home/.claude/plugins/superpowers/.placeholder
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
