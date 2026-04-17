@@ -95,6 +95,11 @@ assert_contains skill/references/bundle-schema.md "## Optional files" "optional 
 assert_contains skill/references/bundle-schema.md "SKILL.md" "SKILL.md requirement"
 assert_contains skill/references/bundle-schema.md "scorecard.md" "scorecard requirement"
 
+echo "=== Judge instructions ==="
+assert_file skill/references/judge-instructions.md
+assert_contains skill/references/judge-instructions.md "## Scoring workflow" "scoring workflow"
+assert_contains skill/references/judge-instructions.md "## Output format" "output format"
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
