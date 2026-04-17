@@ -125,6 +125,12 @@ assert_contains skill/SKILL.md "## Phase 4: Judge scoring" "Phase 4 header"
 assert_contains skill/SKILL.md "## Phase 5: Optional mutation round" "Phase 5 header"
 assert_contains skill/SKILL.md "Confirm budget with user" "budget confirmation"
 
+echo "=== Meta-skill SKILL.md: phases 6-7 + safety ==="
+assert_contains skill/SKILL.md "## Phase 6: Synthesize champion" "Phase 6 header"
+assert_contains skill/SKILL.md "## Phase 7: Emit bundle" "Phase 7 header"
+assert_contains skill/SKILL.md "## Safety & Cancellation" "safety section"
+assert_contains skill/SKILL.md "generated-skill" "output directory mention"
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0

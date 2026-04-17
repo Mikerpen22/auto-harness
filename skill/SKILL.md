@@ -115,3 +115,51 @@ Triggered only if `mutation_round_recommended: true`.
 
 **Output of this phase:**
 - Updated `judge_result` with a definitive champion.
+
+## Phase 6: Synthesize champion
+
+**Goal:** Finalize the champion harness as a cohesive artifact.
+
+1. Take the champion variant's `harness_draft` from its JSON output.
+2. Flesh it out into final-form SKILL.md body, agent files (if subagents are used), and references. Follow the schema in `skill/references/bundle-schema.md`.
+3. Draft `harness-rationale.md` using `routing_rationale` (Phase 2) + top-2 failure modes from the pattern's probe file.
+4. Draft `harness-diagram.md` as a mermaid flowchart matching the champion's flow description.
+5. Draft `scorecard.md` — table of all variants' scores with the "estimated, not measured" disclaimer.
+6. Draft `experiment-log.md` — one section per variant with mutations, self-simulation notes, score, and outcome. Include Phase 5 mutation-round variants if applicable.
+7. Draft `evaluation-protocol.md` — fillable template per the bundle-schema requirements.
+8. If `composition_strategy != standalone`, draft `compatibility-notes.md` per `composition-strategies.md`.
+
+**Output of this phase:**
+- Complete in-memory bundle draft.
+
+## Phase 7: Emit bundle
+
+**Goal:** Write the bundle to disk and offer installation.
+
+1. Verify the in-memory draft satisfies `skill/references/bundle-schema.md` (all required files present, YAML frontmatter valid, required sections present). If lint fails, regenerate once. If still failing, surface the defect to the user rather than shipping broken.
+
+2. Default output path: `./generated-skill/` in the user's cwd. Confirm with the user or accept an alternate path.
+
+3. Write all files. Use the `Write` tool for each.
+
+4. After successful write, ask the user:
+   > "Bundle written to `<path>`. Want me to also install it to `~/.claude/skills/<slug>/` so it's invokable right now? (y/N)"
+
+   If yes, copy (not symlink) the bundle into `~/.claude/skills/<slug>/` where `<slug>` is derived from the user's project description (kebab-case, max 40 chars).
+
+5. Print a 3-line summary: pattern chosen, composition strategy, output path. Include next steps: "Run the skill by invoking `/<slug>` (if installed) or review `<path>/SKILL.md`."
+
+---
+
+## Safety & Cancellation
+
+- **Pre-Phase 3 gate:** Always confirm the parallel-dispatch budget with the user before spawning variant-builders. This is the expensive step.
+- **Hard dispatch cap:** 9 subagent dispatches total per invocation. Do not exceed.
+- **Cancellation:** If the user cancels mid-flow, do not write any output files. The bundle is only emitted in Phase 7 after all scoring completes.
+- **Failure handling:**
+  - Variant-builder malformed → skip that variant, log in experiment-log draft.
+  - <2 variants survive → single-variant mode, note in log.
+  - Judge fails → surface raw variants to user for selection.
+  - Bundle lint fails → regenerate once, then surface defect.
+  - Detection fails → proceed as if nothing installed, log reason.
+- **Honesty:** The scorecard is explicitly labeled "estimated, not measured." Never present estimates as measured data. `evaluation-protocol.md` is how real data is collected.
