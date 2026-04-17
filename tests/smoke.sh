@@ -176,6 +176,10 @@ assert_file tests/detect-env.sh
 assert_file tests/fixtures/mock-home/.claude/plugins/ralph-loop/.placeholder
 assert_file tests/fixtures/mock-home/.claude/plugins/superpowers/.placeholder
 
+echo "=== Release ==="
+assert_file CHANGELOG.md
+assert_contains CHANGELOG.md "v0.1.0" "v0.1.0 release entry"
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
