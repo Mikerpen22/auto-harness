@@ -119,6 +119,12 @@ assert_contains skill/SKILL.md "## Phase 1: Intake" "Phase 1 header"
 assert_contains skill/SKILL.md "## Phase 1.5: Environment recon" "Phase 1.5 header"
 assert_contains skill/SKILL.md "## Phase 2: Route" "Phase 2 header"
 
+echo "=== Meta-skill SKILL.md: phases 3-5 ==="
+assert_contains skill/SKILL.md "## Phase 3: Parallel variant generation" "Phase 3 header"
+assert_contains skill/SKILL.md "## Phase 4: Judge scoring" "Phase 4 header"
+assert_contains skill/SKILL.md "## Phase 5: Optional mutation round" "Phase 5 header"
+assert_contains skill/SKILL.md "Confirm budget with user" "budget confirmation"
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0

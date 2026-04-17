@@ -57,3 +57,61 @@ You are running the AutoHarness meta-skill. Your job is to generate a production
 - `primary_pattern`
 - `blend_pattern` (or null)
 - `routing_rationale` (2–3 sentences for `harness-rationale.md`)
+
+## Phase 3: Parallel variant generation
+
+**Goal:** Dispatch 3–5 variant-builder subagents in parallel.
+
+1. **Confirm budget with user.** Say: "I'm about to spawn N variant-builder subagents in parallel. This is the token-expensive step. Proceed? (y/N)" Default to N=4 unless the project description is unusually simple (N=3) or complex/composition-heavy (N=5). Wait for user confirmation. If the user says no, end gracefully.
+
+2. Load `skill/references/variant-mutations.md`.
+
+3. Assign each variant a distinct 2–3-knob mutation set. One variant must be the baseline (all knobs at default).
+
+4. Dispatch all variants in parallel via the Task tool. Each gets:
+   - `project_description`, `project_scenario`
+   - `base_pattern` (+ `blend_pattern` if applicable)
+   - `mutation_budget` (its assigned knobs + targets)
+   - `probes` (contents of `probes/<pattern>.md`)
+   - `composition_strategy`, `installed_harnesses`
+   - `skill/agents/variant-builder.md` as the instructions
+
+5. Collect all variant JSON outputs. Discard malformed ones (log in `experiment-log.md` draft). If fewer than 2 variants survive, note and proceed to single-variant mode (skip Phase 4 judging, synthesize champion directly in Phase 6).
+
+**Output of this phase:**
+- `variants` — list of variant JSON objects.
+
+## Phase 4: Judge scoring
+
+**Goal:** Score all variants and pick a champion (or flag a mutation round).
+
+1. Load `skill/references/rubric.md` and `skill/references/judge-instructions.md`.
+2. Dispatch one `judge` subagent via the Task tool with:
+   - `variants`
+   - `probes`
+   - `project_scenario`
+   - `rubric`
+   - `skill/agents/judge.md` as the instructions
+3. Parse the judge's JSON output.
+4. If `mutation_round_recommended: true`, go to Phase 5. Otherwise, skip to Phase 6 with the declared champion.
+5. If the judge fails or returns malformed JSON, surface the raw variant artifacts to the user and ask them to pick. Log the failure in the experiment log draft.
+
+**Output of this phase:**
+- `judge_result` — JSON with scores and champion decision.
+
+## Phase 5: Optional mutation round
+
+**Goal:** One round of focused refinement on the leader's weakest dimension.
+
+Triggered only if `mutation_round_recommended: true`.
+
+1. Identify `weakest_dim_of_leader` from the judge output.
+2. Generate 2 new variant mutation sets that specifically target that dimension.
+3. Dispatch 2 more variant-builder subagents in parallel (same inputs as Phase 3, new mutation budgets).
+4. Dispatch one judge-rerun subagent with the full variant pool (original + new) and the same instructions as Phase 4.
+5. Use the re-run judge's champion declaration.
+
+**Budget note:** Phase 5 uses 3 of the 9-dispatch budget (2 variants + 1 judge). The meta-skill has now consumed all 9 (5 + 1 + 2 + 1).
+
+**Output of this phase:**
+- Updated `judge_result` with a definitive champion.
