@@ -160,6 +160,17 @@ for ex in research-triad-analyst single-with-critic-utility; do
   assert_contains "examples/$ex/references/scorecard.md" "estimated, not measured" "disclaimer in $ex"
 done
 
+echo "=== Examples: pipeline, ralph-style, superpowers-workflow ==="
+for ex in pipeline-etl ralph-style-autonomous superpowers-workflow-feature; do
+  assert_file "examples/$ex/SKILL.md"
+  assert_file "examples/$ex/references/harness-rationale.md"
+  assert_file "examples/$ex/references/scorecard.md"
+done
+assert_file examples/ralph-style-autonomous/references/compatibility-notes.md
+assert_file examples/superpowers-workflow-feature/references/compatibility-notes.md
+assert_contains examples/ralph-style-autonomous/references/compatibility-notes.md "ralph-loop" "ralph-loop dependency"
+assert_contains examples/superpowers-workflow-feature/references/compatibility-notes.md "superpowers" "superpowers dependency"
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
