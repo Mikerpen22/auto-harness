@@ -152,6 +152,14 @@ assert_file examples/three-agent-coding/references/experiment-log.md
 assert_file examples/three-agent-coding/references/evaluation-protocol.md
 assert_contains examples/three-agent-coding/references/scorecard.md "estimated, not measured" "scorecard disclaimer"
 
+echo "=== Examples: research-triad & single-with-critic ==="
+for ex in research-triad-analyst single-with-critic-utility; do
+  assert_file "examples/$ex/SKILL.md"
+  assert_file "examples/$ex/references/harness-rationale.md"
+  assert_file "examples/$ex/references/scorecard.md"
+  assert_contains "examples/$ex/references/scorecard.md" "estimated, not measured" "disclaimer in $ex"
+done
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
