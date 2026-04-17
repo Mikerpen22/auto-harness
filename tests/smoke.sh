@@ -88,6 +88,13 @@ for strat in "standalone" "compose" "extend" "replace"; do
   assert_contains skill/references/composition-strategies.md "## $strat" "strategy: $strat"
 done
 
+echo "=== Bundle schema ==="
+assert_file skill/references/bundle-schema.md
+assert_contains skill/references/bundle-schema.md "## Required files" "required files section"
+assert_contains skill/references/bundle-schema.md "## Optional files" "optional files section"
+assert_contains skill/references/bundle-schema.md "SKILL.md" "SKILL.md requirement"
+assert_contains skill/references/bundle-schema.md "scorecard.md" "scorecard requirement"
+
 if [[ $FAIL -eq 0 ]]; then
   echo "PASS"
   exit 0
